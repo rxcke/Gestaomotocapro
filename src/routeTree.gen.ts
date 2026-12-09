@@ -43,11 +43,10 @@ import { Route as AuthenticatedAppRankingRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAppRecompensasRouteImport } from './routes/_authenticated/app.recompensas'
 import { Route as AuthenticatedAppRelatoriosRouteImport } from './routes/_authenticated/app.relatorios'
 import { Route as AuthenticatedAppResgatesRouteImport } from './routes/_authenticated/app.resgates'
+import { Route as ApiPublicAuthEmailHookRouteImport } from './routes/api/public/auth-email-hook'
 import { Route as ApiPublicCaktoWebhookRouteImport } from './routes/api/public/cakto-webhook'
 import { Route as AuthenticatedAppMotoIndexRouteImport } from './routes/_authenticated/app.moto.index'
 import { Route as AuthenticatedAppMotoAbastecimentosRouteImport } from './routes/_authenticated/app.moto.abastecimentos'
-import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
-import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -230,6 +229,11 @@ const AuthenticatedAppResgatesRoute =
     path: '/resgates',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const ApiPublicAuthEmailHookRoute = ApiPublicAuthEmailHookRouteImport.update({
+  id: '/api/public/auth-email-hook',
+  path: '/api/public/auth-email-hook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicCaktoWebhookRoute = ApiPublicCaktoWebhookRouteImport.update({
   id: '/api/public/cakto-webhook',
   path: '/api/public/cakto-webhook',
@@ -247,16 +251,6 @@ const AuthenticatedAppMotoAbastecimentosRoute =
     path: '/abastecimentos',
     getParentRoute: () => AuthenticatedAppMotoRoute,
   } as any)
-const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
-  id: '/lovable/email/auth/preview',
-  path: '/lovable/email/auth/preview',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
-  id: '/lovable/email/auth/webhook',
-  path: '/lovable/email/auth/webhook',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -290,12 +284,11 @@ export interface FileRoutesByFullPath {
   '/app/recompensas': typeof AuthenticatedAppRecompensasRoute
   '/app/relatorios': typeof AuthenticatedAppRelatoriosRoute
   '/app/resgates': typeof AuthenticatedAppResgatesRoute
+  '/api/public/auth-email-hook': typeof ApiPublicAuthEmailHookRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/app/': typeof AuthenticatedAppIndexRoute
   '/app/moto/abastecimentos': typeof AuthenticatedAppMotoAbastecimentosRoute
-  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
-  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/app/moto/': typeof AuthenticatedAppMotoIndexRoute
 }
 export interface FileRoutesByTo {
@@ -326,12 +319,11 @@ export interface FileRoutesByTo {
   '/app/recompensas': typeof AuthenticatedAppRecompensasRoute
   '/app/relatorios': typeof AuthenticatedAppRelatoriosRoute
   '/app/resgates': typeof AuthenticatedAppResgatesRoute
+  '/api/public/auth-email-hook': typeof ApiPublicAuthEmailHookRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/app': typeof AuthenticatedAppIndexRoute
   '/app/moto/abastecimentos': typeof AuthenticatedAppMotoAbastecimentosRoute
-  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
-  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/app/moto': typeof AuthenticatedAppMotoIndexRoute
 }
 export interface FileRoutesById {
@@ -368,12 +360,11 @@ export interface FileRoutesById {
   '/_authenticated/app/recompensas': typeof AuthenticatedAppRecompensasRoute
   '/_authenticated/app/relatorios': typeof AuthenticatedAppRelatoriosRoute
   '/_authenticated/app/resgates': typeof AuthenticatedAppResgatesRoute
+  '/api/public/auth-email-hook': typeof ApiPublicAuthEmailHookRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
   '/_authenticated/app/moto/abastecimentos': typeof AuthenticatedAppMotoAbastecimentosRoute
-  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
-  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/_authenticated/app/moto/': typeof AuthenticatedAppMotoIndexRoute
 }
 export interface FileRouteTypes {
@@ -410,12 +401,11 @@ export interface FileRouteTypes {
     | '/app/recompensas'
     | '/app/relatorios'
     | '/app/resgates'
+    | '/api/public/auth-email-hook'
     | '/api/public/cakto-webhook'
     | '/admin/'
     | '/app/'
     | '/app/moto/abastecimentos'
-    | '/lovable/email/auth/preview'
-    | '/lovable/email/auth/webhook'
     | '/app/moto/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -446,12 +436,11 @@ export interface FileRouteTypes {
     | '/app/recompensas'
     | '/app/relatorios'
     | '/app/resgates'
+    | '/api/public/auth-email-hook'
     | '/api/public/cakto-webhook'
     | '/admin'
     | '/app'
     | '/app/moto/abastecimentos'
-    | '/lovable/email/auth/preview'
-    | '/lovable/email/auth/webhook'
     | '/app/moto'
   id:
     | '__root__'
@@ -487,12 +476,11 @@ export interface FileRouteTypes {
     | '/_authenticated/app/recompensas'
     | '/_authenticated/app/relatorios'
     | '/_authenticated/app/resgates'
+    | '/api/public/auth-email-hook'
     | '/api/public/cakto-webhook'
     | '/_authenticated/admin/'
     | '/_authenticated/app/'
     | '/_authenticated/app/moto/abastecimentos'
-    | '/lovable/email/auth/preview'
-    | '/lovable/email/auth/webhook'
     | '/_authenticated/app/moto/'
   fileRoutesById: FileRoutesById
 }
@@ -504,9 +492,8 @@ export interface RootRouteChildren {
   ObrigadoRoute: typeof ObrigadoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicAuthEmailHookRoute: typeof ApiPublicAuthEmailHookRoute
   ApiPublicCaktoWebhookRoute: typeof ApiPublicCaktoWebhookRoute
-  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
-  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -749,6 +736,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppResgatesRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/api/public/auth-email-hook': {
+      id: '/api/public/auth-email-hook'
+      path: '/api/public/auth-email-hook'
+      fullPath: '/api/public/auth-email-hook'
+      preLoaderRoute: typeof ApiPublicAuthEmailHookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/cakto-webhook': {
       id: '/api/public/cakto-webhook'
       path: '/api/public/cakto-webhook'
@@ -769,20 +763,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/moto/abastecimentos'
       preLoaderRoute: typeof AuthenticatedAppMotoAbastecimentosRouteImport
       parentRoute: typeof AuthenticatedAppMotoRoute
-    }
-    '/lovable/email/auth/preview': {
-      id: '/lovable/email/auth/preview'
-      path: '/lovable/email/auth/preview'
-      fullPath: '/lovable/email/auth/preview'
-      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/auth/webhook': {
-      id: '/lovable/email/auth/webhook'
-      path: '/lovable/email/auth/webhook'
-      fullPath: '/lovable/email/auth/webhook'
-      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
-      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -900,9 +880,8 @@ const rootRouteChildren: RootRouteChildren = {
   ObrigadoRoute: ObrigadoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicAuthEmailHookRoute: ApiPublicAuthEmailHookRoute,
   ApiPublicCaktoWebhookRoute: ApiPublicCaktoWebhookRoute,
-  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
-  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

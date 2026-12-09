@@ -1,5 +1,5 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "gestao-motoca-pro",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -9,7 +9,8 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "bun test"
   },
   "overrides": {
     "rolldown": "1.2.1",
@@ -18,7 +19,6 @@
   "dependencies": {
     "@ai-sdk/openai": "^4.0.66",
     "@hookform/resolvers": "^5.2.2",
-    "@lovable.dev/cloud-auth-js": "^1.1.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-aspect-ratio": "^1.1.8",
@@ -72,14 +72,12 @@
     "vaul": "^1.1.2",
     "vite-tsconfig-paths": "^6.0.2",
     "zod": "^3.25.76",
-    "@lovable.dev/email-js": "0.3.1",
-    "@lovable.dev/webhooks-js": "0.0.3",
     "@react-email/components": "^1.0.12",
-    "@react-email/render": "^2.0.10"
+    "@react-email/render": "^2.0.10",
+    "standardwebhooks": "^1.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
-    "@lovable.dev/vite-tanstack-config": "2.28.0",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

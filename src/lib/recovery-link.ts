@@ -6,8 +6,7 @@
 export const ALLOWED_APP_ORIGINS = [
   "https://gestaomotocapro.com.br",
   "https://www.gestaomotocapro.com.br",
-  "https://gestaomotocapro.lovable.app",
-  "https://id-preview--c2109f63-5c6e-443d-b474-0b141d85fa6f.lovable.app",
+  "http://localhost:3000",
 ] as const;
 export const DEFAULT_APP_ORIGIN = ALLOWED_APP_ORIGINS[0];
 

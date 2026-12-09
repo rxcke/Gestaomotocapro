@@ -3,7 +3,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable/index";
 import { ArrowRight, MailCheck } from "lucide-react";
 import { EntryShell } from "@/components/EntryShell";
 import { Button } from "@/components/ui/button";
@@ -129,16 +128,18 @@ function AuthPage() {
     if (googleLoading) return;
     setGoogleLoading(true);
     try {
-      const result = await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: `${window.location.origin}/auth/callback`,
-        extraParams: { prompt: "select_account" },
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+          queryParams: { prompt: "select_account" },
+        },
       });
-      if (result.error) {
+      if (error) {
         toast.error("O acesso pelo Google foi cancelado ou não pôde ser concluído.");
-        return;
       }
-      if (result.redirected) return;
-      await continueIntoApp();
+      // On success the browser is redirected to Google and back to /auth/callback.
+      return;
     } finally {
       setGoogleLoading(false);
     }

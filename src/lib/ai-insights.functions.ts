@@ -46,7 +46,7 @@ export const generateAiInsights = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => InputSchema.parse(input))
   .handler(async ({ data, context }) => {
     await requireActiveSubscription(context.supabase, context.userId);
-    const apiKey = process.env["LOVABLE_API_KEY"];
+    const apiKey = process.env["OPENAI_API_KEY"];
     if (!apiKey) throw new Error("A análise com IA ainda não está configurada corretamente.");
 
     const selectedMoto = data.motorcycleId;
