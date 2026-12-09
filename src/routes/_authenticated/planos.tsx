@@ -41,7 +41,7 @@ function PlansPage() {
         toast.info("Este checkout ainda não foi configurado.");
         return;
       }
-      trackEvent("InitiateCheckout", { content_name: plan === "monthly" ? "Start" : plan === "quarterly" ? "Pro" : "Elite" });
+      trackEvent("InitiateCheckout", { content_name: "Plano Único" });
       window.location.assign(result.url);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Não foi possível abrir o checkout.");
@@ -67,25 +67,25 @@ function PlansPage() {
       </section> : <>
         <section className="home-rise mx-auto mt-12 max-w-2xl text-center sm:mt-16">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">{access.data?.demoExpired ? "Demonstração encerrada" : access.data?.demo ? "Você está na demonstração" : "Planos"}</p>
-          <h1 className="mt-3 font-display text-[2.2rem] leading-[1.05] font-extrabold tracking-tight sm:text-6xl">Escolha como você quer controlar seu corre.</h1>
-          <p className="mt-4 text-muted-foreground">{access.data?.demoExpired ? "Seus dados continuam aqui. Escolha um plano para continuar." : "Comece simples. Evolua quando quiser. Tudo que você já registrou continua na sua conta."}</p>
+          <h1 className="mt-3 font-display text-[2.2rem] leading-[1.05] font-extrabold tracking-tight sm:text-6xl">Um plano. Tudo liberado.</h1>
+          <p className="mt-4 text-muted-foreground">{access.data?.demoExpired ? "Seus dados continuam aqui. Assine para continuar." : "Comece simples. Evolua quando quiser. Tudo que você já registrou continua na sua conta."}</p>
         </section>
-        <div className="mx-auto mt-12 grid max-w-3xl gap-5 md:grid-cols-2 md:items-center">
-          <PlanCard name="Mensal" price="R$ 29,90" period="/mês" charge="Pagamento mensal · mais flexível" badge="Mais flexível" plan="monthly" loading={opening === "monthly"} onSubscribe={subscribe} delay={0} />
-          <PlanCard name="Anual" price="R$ 199,90" period="/ano" charge="Cobrança única de R$ 199,90 por ano" monthly="Equivale a ≈ R$ 16,66/mês" badge="🏆 Melhor custo-benefício" plan="annual" featured loading={opening === "annual"} onSubscribe={subscribe} delay={100} />
+        <div className="mx-auto mt-12 max-w-md">
+          <PlanCard name="Plano Único" price="12x de R$ 9,92" period="" cash="ou R$ 119,90 à vista" charge="Acesso por 12 meses · cartão em até 12x" badge="🏆 Plano completo" plan="annual" featured loading={opening === "annual"} onSubscribe={subscribe} delay={0} />
         </div>
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-muted-foreground">Os dois planos liberam o app completo. Pagamento seguro pela Cakto.</p>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-muted-foreground">Um único plano com o app completo. Pagamento seguro pela Cakto.</p>
       </>}
     </main>
   </div>;
 }
 
-function PlanCard({ name, price, period, charge, monthly, badge, plan, featured = false, loading, onSubscribe, delay }: { name: string; price: string; period: string; charge: string; monthly?: string; badge?: string; plan: SubscriptionPlan; featured?: boolean; loading: boolean; onSubscribe: (plan: SubscriptionPlan) => void; delay: number }) {
+function PlanCard({ name, price, period, cash, charge, monthly, badge, plan, featured = false, loading, onSubscribe, delay }: { name: string; price: string; period: string; cash?: string; charge: string; monthly?: string; badge?: string; plan: SubscriptionPlan; featured?: boolean; loading: boolean; onSubscribe: (plan: SubscriptionPlan) => void; delay: number }) {
   return <article style={{ animationDelay: `${delay}ms` }} className={cn("lp-pop relative flex flex-col rounded-[2rem] p-7", featured ? "bg-foreground text-background shadow-2xl md:py-10" : "border border-border bg-card")}>
     {badge ? <span className={cn("absolute -top-3 left-7 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider", featured ? "bg-accent text-accent-foreground" : "bg-secondary text-foreground")}>{badge}</span> : null}
     <h2 className="text-sm font-bold uppercase tracking-[0.2em]">{name}</h2>
-    <p className="mt-5 flex items-end gap-1"><span className="num-display text-4xl">{price}</span><span className={cn("pb-1 text-sm", featured ? "text-background/60" : "text-muted-foreground")}>{period}</span></p>
+    <p className="mt-5 flex items-end gap-1"><span className="num-display text-4xl sm:text-5xl">{price}</span><span className={cn("pb-1 text-sm", featured ? "text-background/60" : "text-muted-foreground")}>{period}</span></p>
     <p className="mt-1 min-h-5 text-sm font-semibold text-accent">{monthly ?? ""}</p>
+    {cash ? <p className={cn("mt-1 text-xs", featured ? "text-background/60" : "text-muted-foreground")}>{cash}</p> : null}
     <p className={cn("mt-1 text-xs font-semibold uppercase tracking-wider", featured ? "text-background/60" : "text-muted-foreground")}>{charge}</p>
     <ul className="my-7 flex-1 space-y-2.5">{FEATURES.map((feature) => <li key={feature} className="flex items-center gap-2 text-sm"><Check className="size-4 shrink-0 text-accent" />{feature}</li>)}</ul>
     <Button className={cn("h-14 w-full rounded-full text-sm font-bold uppercase tracking-wider", featured ? "" : "")} variant={featured ? "default" : "outline"} disabled={loading} onClick={() => { trackClick(`Escolher ${name}`); onSubscribe(plan); }}>{loading ? <LoaderCircle className="size-4 animate-spin" /> : `Escolher ${name}`}</Button>

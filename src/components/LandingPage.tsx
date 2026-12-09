@@ -16,8 +16,7 @@ const NAV_ITEMS = [
 ] as const;
 
 const PLANS = [
-  { name: "Mensal", price: "R$ 29,90", period: "/mês", plan: "mensal", charge: "Cobrado todo mês · mais flexível", monthly: null, badge: "Mais flexível" },
-  { name: "Anual", price: "R$ 199,90", period: "/ano", plan: "anual", charge: "Cobrança única de R$ 199,90 por ano", monthly: "Equivale a ≈ R$ 16,66/mês", badge: "Melhor custo-benefício" },
+  { name: "Plano Único", price: "12x de R$ 9,92", period: "", plan: "anual", charge: "Acesso por 12 meses · cartão em até 12x", cash: "ou R$ 119,90 à vista", badge: "Plano completo" },
 ] as const;
 
 const PLAN_FEATURES = ["Ganhos e gastos", "Jornada com pausas", "Combustível", "Manutenção", "Metas", "Relatórios"];
@@ -28,7 +27,7 @@ const FAQS = [
   { q: "Preciso instalar algum aplicativo?", a: "Não. Ele funciona direto no navegador do celular ou do computador. Se quiser, dá para adicionar à tela inicial do celular." },
   { q: "Posso testar antes de assinar?", a: "Sim. Toda conta nova ganha uma demonstração gratuita, sem cartão de crédito." },
   { q: "Como funciona a demonstração?", a: "Você tem 24 horas corridas, a partir do cadastro, para usar o app completo. Depois disso, seus dados ficam guardados e você só volta a registrar e editar ao assinar um plano." },
-  { q: "Quais são os planos?", a: "Mensal por R$ 29,90 por mês ou Anual por R$ 199,90, cobrado uma vez por ano (equivale a cerca de R$ 16,66 por mês). Os dois liberam as mesmas funções do app." },
+  { q: "Qual é o plano?", a: "Um plano único, com o app completo: 12x de R$ 9,92 no cartão ou R$ 119,90 à vista, com acesso por 12 meses." },
   { q: "Posso cancelar?", a: "Sim. Fale com a gente pelo e-mail contato@gestaomotocapro.com.br ou pela plataforma de pagamento usada na compra." },
   { q: "Como funciona o acesso após a assinatura?", a: "Depois que o pagamento é confirmado, o acesso é liberado na mesma conta usada na compra, com todos os seus registros." },
 ] as const;
@@ -462,19 +461,19 @@ export function LandingPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="text-center">
               <Eyebrow>Planos</Eyebrow>
-              <h2 className="mt-3 text-3xl font-bold sm:text-5xl">Escolha como quer pagar.</h2>
-              <p className="mx-auto mt-4 max-w-lg text-muted-foreground">Todos os planos liberam o app completo. Muda só o período.</p>
+              <h2 className="mt-3 text-3xl font-bold sm:text-5xl">Um plano. App completo.</h2>
+              <p className="mx-auto mt-4 max-w-lg text-muted-foreground">Pague em até 12x no cartão ou à vista.</p>
             </Reveal>
-            <div className="mx-auto mt-14 grid max-w-3xl gap-5 md:grid-cols-2 md:items-stretch">
+            <div className="mx-auto mt-14 grid max-w-md gap-5">
               {PLANS.map((p, i) => {
-                const featured = p.name === "Anual";
+                const featured = true;
                 return (
                   <Reveal key={p.name} delay={i * 100} className={cn(featured && "md:-my-4")}>
                     <article className={cn("relative flex h-full flex-col rounded-[2rem] p-7", featured ? "border border-border bg-card text-card-foreground shadow-2xl" : "border border-border bg-card")}>
                       {p.badge ? <span className={cn("absolute -top-3 left-7 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider", featured ? "bg-accent text-accent-foreground" : "bg-foreground text-background")}>{p.badge}</span> : null}
                       <h3 className="text-sm font-bold uppercase tracking-[0.2em]">{p.name}</h3>
-                      <p className="mt-5 flex items-end gap-1"><span className="num-display text-4xl">{p.price}</span><span className="pb-1 text-sm text-muted-foreground">{p.period}</span></p>
-                      <p className="mt-1 h-5 text-sm font-semibold text-accent">{p.monthly ?? ""}</p>
+                      <p className="mt-5 flex items-end gap-1"><span className="num-display text-4xl sm:text-5xl">{p.price}</span><span className="pb-1 text-sm text-muted-foreground">{p.period}</span></p>
+                      <p className="mt-2 text-sm text-muted-foreground">{p.cash}</p>
                       <p className="mt-1 text-xs text-muted-foreground">{p.charge}</p>
                       <ul className="mt-7 flex-1 space-y-3">
                         {PLAN_FEATURES.map((f) => <li key={f} className="flex items-center gap-2 text-sm"><Check className="size-4 shrink-0 text-accent" />{f}</li>)}
