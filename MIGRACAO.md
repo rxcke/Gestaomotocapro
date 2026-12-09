@@ -30,3 +30,12 @@ npx vite build         # gera .output (node server)
 6. **Cakto:** apontar o webhook para `https://SEU-DOMINIO/api/public/cakto-webhook` só no dia da troca.
 7. **Primeiro admin:** inserir em `public.user_roles` (role `admin`) o usuário desejado.
 8. **Hospedagem e domínio:** ainda não definidos. `nitro()` gera um servidor Node; para Cloudflare/Vercel defina o preset do Nitro.
+
+## Hostinger (Node.js Web App)
+Planos: Business Web Hosting ou Cloud (Startup/Professional/Enterprise).
+hPanel → Websites → Add Website → Node.js web app → GitHub → repositório `rxcke/Gestaomotocapro`, branch `independente-supabase` (depois `main`).
+- Node: 22 ou superior
+- Build command: `npm install --legacy-peer-deps && npm run build`
+- Start command / entry file: `node .output/server/index.mjs` (script `npm start`)
+- Variáveis de ambiente: todas as de `.env.example` no painel (a porta vem do `PORT` da Hostinger).
+- Domínio: apontar `gestaomotocapro.com.br` só depois de testar no endereço temporário da Hostinger.
