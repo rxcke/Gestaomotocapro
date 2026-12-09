@@ -27,6 +27,7 @@ export type Database = {
           user_id: string
           welcomed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           demo_expires_at?: string | null
@@ -72,6 +73,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
@@ -117,6 +119,7 @@ export type Database = {
           user_id: string
           work_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string
@@ -191,6 +194,7 @@ export type Database = {
           user_id: string
           work_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date?: string
@@ -247,6 +251,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date: string
@@ -282,6 +287,7 @@ export type Database = {
           user_id: string
           work_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string
@@ -339,6 +345,7 @@ export type Database = {
           work_session_id: string | null
           workshop: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           cost?: number
@@ -400,6 +407,7 @@ export type Database = {
           user_id: string
           visitor_id: string
         }
+        ComputedFields: never
         Insert: {
           accepted: boolean
           data_categories?: string
@@ -447,6 +455,7 @@ export type Database = {
           user_id: string
           value: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -484,6 +493,7 @@ export type Database = {
           user_id: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           brand: string
           created_at?: string
@@ -524,6 +534,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -554,6 +565,7 @@ export type Database = {
           user_id: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           event_type: string
           granted_at?: string
@@ -588,6 +600,7 @@ export type Database = {
           public_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           public_name?: string
@@ -622,6 +635,7 @@ export type Database = {
           updated_at: string
           usage_types: string[]
         }
+        ComputedFields: never
         Insert: {
           auth_provider?: string
           avatar_url?: string | null
@@ -654,15 +668,16 @@ export type Database = {
         Row: {
           action: string
           actor_id: string
-          changes: Json
+          changes: NonNullable<Json>
           created_at: string
           entity_id: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id: string
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           entity_id: string
           id?: string
@@ -670,7 +685,7 @@ export type Database = {
         Update: {
           action?: string
           actor_id?: string
-          changes?: Json
+          changes?: NonNullable<Json>
           created_at?: string
           entity_id?: string
           id?: string
@@ -685,6 +700,7 @@ export type Database = {
           redemption_id: string | null
           reward_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           expires_at?: string | null
@@ -725,6 +741,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           address?: Json | null
           instructions?: string | null
@@ -761,6 +778,7 @@ export type Database = {
           tracking_input: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -797,6 +815,7 @@ export type Database = {
           instructions: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -820,18 +839,19 @@ export type Database = {
           idempotency_key: string
           points_cost: number
           reward_id: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           status: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           idempotency_key: string
           points_cost: number
           reward_id: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           status?: string
           updated_at?: string
           user_id: string
@@ -842,7 +862,7 @@ export type Database = {
           idempotency_key?: string
           points_cost?: number
           reward_id?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           status?: string
           updated_at?: string
           user_id?: string
@@ -867,6 +887,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           created_at?: string
@@ -904,6 +925,7 @@ export type Database = {
           redemption_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -949,6 +971,7 @@ export type Database = {
           stock: number | null
           uses_codes: boolean
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category: string
@@ -1000,6 +1023,7 @@ export type Database = {
           id: boolean
           redemptions_enabled: boolean
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           redemptions_enabled?: boolean
@@ -1012,19 +1036,20 @@ export type Database = {
       }
       signup_attribution: {
         Row: {
-          campaign: Json
+          campaign: NonNullable<Json>
           created_at: string
           referral_code: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          campaign?: Json
+          campaign?: NonNullable<Json>
           created_at?: string
           referral_code?: string | null
           user_id: string
         }
         Update: {
-          campaign?: Json
+          campaign?: NonNullable<Json>
           created_at?: string
           referral_code?: string | null
           user_id?: string
@@ -1065,6 +1090,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cakto_offer_id?: string | null
           cakto_product_id?: string | null
@@ -1124,6 +1150,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1148,12 +1175,13 @@ export type Database = {
           event_id: string
           event_type: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           plan: Database["public"]["Enums"]["subscription_plan"] | null
           processed: boolean
           processed_at: string | null
           transaction_id: string | null
         }
+        ComputedFields: never
         Insert: {
           apply_args?: Json | null
           buyer_email_hash?: string | null
@@ -1163,7 +1191,7 @@ export type Database = {
           event_id: string
           event_type: string
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           plan?: Database["public"]["Enums"]["subscription_plan"] | null
           processed?: boolean
           processed_at?: string | null
@@ -1178,7 +1206,7 @@ export type Database = {
           event_id?: string
           event_type?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           plan?: Database["public"]["Enums"]["subscription_plan"] | null
           processed?: boolean
           processed_at?: string | null
@@ -1195,6 +1223,7 @@ export type Database = {
           user_id: string
           work_session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ended_at?: string | null
@@ -1235,6 +1264,7 @@ export type Database = {
           total_income: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_km?: number | null
@@ -1300,7 +1330,7 @@ export type Database = {
         }[]
       }
       get_my_points_summary: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           monthly_days: number
           monthly_points: number
@@ -1327,7 +1357,7 @@ export type Database = {
         }[]
       }
       get_reward_wallet: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           available: number
           earned: number
@@ -1435,7 +1465,7 @@ export type Database = {
         Returns: string
       }
       record_app_access_points: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           bonus_awarded: boolean
           daily_awarded: boolean
