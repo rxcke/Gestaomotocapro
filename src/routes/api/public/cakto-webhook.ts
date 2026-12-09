@@ -80,7 +80,7 @@ function subscriptionFields(order: Order) {
   };
 }
 
-function sanitizedPayload(event: string, order: Order): Json {
+function sanitizedPayload(event: string, order: Order): NonNullable<Json> {
   const subscription = subscriptionFields(order);
   return {
     event,
