@@ -9,8 +9,14 @@ import { formatBrazilianMobile, normalizeBrazilianMobile } from "@/lib/phone";
 import { trackEvent } from "@/lib/tracking";
 import { cn } from "@/lib/utils";
 
-const WORK_TYPES = ["iFood / apps de entrega", "Uber / 99 Moto", "Entregas por conta própria", "Mototáxi", "Outro"] as const;
-const SPEND = ["Nada, uso caderno ou nada", "Já uso app grátis", "Pago até R$ 20/mês", "Pago mais de R$ 20/mês"] as const;
+const APPS = ["iFood", "Rappi", "99", "Loggi", "Uber Moto", "Particular", "Teleentrega", "Outro"] as const;
+const PAINS = [
+  "Não sei quanto lucro de verdade",
+  "O dinheiro some e não sei para onde foi",
+  "Manutenção surpresa",
+  "Quero anotar tudo no fim do dia, rápido",
+  "Rodo em vários apps e me perco nas contas",
+] as const;
 
 const BENEFITS = [
   { icon: Wallet, title: "Ganhos e gastos", text: "Registre o que entrou e o que saiu em poucos toques, no meio do corre." },
@@ -19,25 +25,30 @@ const BENEFITS = [
   { icon: PiggyBank, title: "Quanto sobra", text: "O resultado real do seu trabalho, não só o valor recebido." },
 ] as const;
 
-function Chips<T extends string>({ options, value, onChange, label }: { options: readonly T[]; value: T | ""; onChange: (v: T | "") => void; label: string }) {
+function chipClass(on: boolean) {
+  return cn(
+    "min-h-11 rounded-full border px-4 py-2 text-left text-sm font-medium transition-colors",
+    on ? "border-accent bg-accent text-accent-foreground" : "border-border bg-background/40 text-muted-foreground hover:border-accent/60 hover:text-foreground",
+  );
+}
+
+function SingleChips<T extends string>({ options, value, onChange, label }: { options: readonly T[]; value: T | ""; onChange: (v: T) => void; label: string }) {
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <button key={o} type="button" role="radio" aria-checked={value === o} onClick={() => onChange(o)} className={chipClass(value === o)}>{o}</button>
+      ))}
+    </div>
+  );
+}
+
+function MultiChips<T extends string>({ options, value, onChange, label }: { options: readonly T[]; value: T[]; onChange: (v: T[]) => void; label: string }) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((o) => {
-        const on = value === o;
+        const on = value.includes(o);
         return (
-          <button
-            key={o}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            onClick={() => onChange(on ? "" : o)}
-            className={cn(
-              "min-h-11 rounded-full border px-4 text-sm font-medium transition-colors",
-              on ? "border-accent bg-accent text-accent-foreground" : "border-border bg-background/40 text-muted-foreground hover:border-accent/60 hover:text-foreground",
-            )}
-          >
-            {o}
-          </button>
+          <button key={o} type="button" aria-pressed={on} onClick={() => onChange(on ? value.filter((x) => x !== o) : [...value, o])} className={chipClass(on)}>{o}</button>
         );
       })}
     </div>
@@ -55,9 +66,9 @@ function sourceFromUrl(): string | null {
 export function WaitlistPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [workType, setWorkType] = useState<(typeof WORK_TYPES)[number] | "">("");
-  const [spend, setSpend] = useState<(typeof SPEND)[number] | "">("");
+  const [city, setCity] = useState("");
+  const [apps, setApps] = useState<(typeof APPS)[number][]>([]);
+  const [pain, setPain] = useState<(typeof PAINS)[number] | "">("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -68,15 +79,17 @@ export function WaitlistPage() {
     const whatsapp = normalizeBrazilianMobile(phone);
     if (name.trim().length < 2) return setError("Digite seu nome.");
     if (!whatsapp) return setError("Digite um WhatsApp válido, com DDD. Ex.: (11) 91234-5678.");
-    if (email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setError("Esse e-mail não parece certo. Confira ou deixe em branco.");
+    if (city.trim().length < 2) return setError("Digite sua cidade.");
+    if (apps.length === 0) return setError("Marque pelo menos um app em que você roda.");
+    if (!pain) return setError("Escolha qual é a sua maior dor hoje.");
     setBusy(true);
     try {
       const { error: err } = await (supabase.rpc as unknown as (fn: string, args: Record<string, unknown>) => Promise<{ error: unknown }>)("join_waitlist", {
         _name: name.trim(),
         _whatsapp: whatsapp,
-        _email: email.trim() || null,
-        _work_type: workType || null,
-        _current_spend: spend || null,
+        _city: city.trim(),
+        _apps: apps.join(", "),
+        _pain: pain,
         _source: sourceFromUrl(),
       });
       if (err) throw err;
@@ -151,23 +164,23 @@ export function WaitlistPage() {
                     <Input id="wl-phone" inputMode="tel" autoComplete="tel-national" value={phone} onChange={(e) => setPhone(formatBrazilianMobile(e.target.value))} className="h-12" placeholder="(11) 91234-5678" />
                   </div>
                   <div className="space-y-2">
-                    <label htmlFor="wl-email" className="text-sm font-semibold">E-mail <span className="font-normal text-muted-foreground">(opcional)</span></label>
-                    <Input id="wl-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={160} className="h-12" placeholder="voce@email.com" />
+                    <label htmlFor="wl-city" className="text-sm font-semibold">Sua cidade</label>
+                    <Input id="wl-city" autoComplete="address-level2" value={city} onChange={(e) => setCity(e.target.value)} maxLength={100} className="h-12" placeholder="Ex.: Fortaleza" />
                   </div>
                   <fieldset className="space-y-2">
-                    <legend className="text-sm font-semibold">Você trabalha com o quê? <span className="font-normal text-muted-foreground">(opcional)</span></legend>
-                    <Chips options={WORK_TYPES} value={workType} onChange={setWorkType} label="Tipo de trabalho" />
+                    <legend className="text-sm font-semibold">Em qual app você roda? <span className="font-normal text-muted-foreground">(pode marcar mais de um)</span></legend>
+                    <MultiChips options={APPS} value={apps} onChange={setApps} label="Apps em que você roda" />
                   </fieldset>
                   <fieldset className="space-y-2">
-                    <legend className="text-sm font-semibold">Hoje, quanto paga para controlar suas contas? <span className="font-normal text-muted-foreground">(opcional)</span></legend>
-                    <Chips options={SPEND} value={spend} onChange={setSpend} label="Gasto atual com controle financeiro" />
+                    <legend className="text-sm font-semibold">Qual é a sua maior dor hoje?</legend>
+                    <SingleChips options={PAINS} value={pain} onChange={setPain} label="Maior dor hoje" />
                   </fieldset>
                   {error ? <p role="alert" className="rounded-xl border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p> : null}
                   <Button type="submit" disabled={busy} className="h-14 w-full rounded-full text-base font-bold">
                     {busy ? <Loader2 className="animate-spin" /> : <>Entrar na lista de espera <ArrowRight /></>}
                   </Button>
                   <p className="text-xs text-muted-foreground">
-                    Ao enviar, você aceita receber avisos do lançamento por WhatsApp e e-mail. Usamos seus dados só para isso, conforme a <Link to="/privacidade" className="underline">política de privacidade</Link>.
+                    Ao enviar, você aceita receber avisos do lançamento por WhatsApp. Usamos seus dados só para isso, conforme a <Link to="/privacidade" className="underline">política de privacidade</Link>.
                   </p>
                 </form>
               )}
