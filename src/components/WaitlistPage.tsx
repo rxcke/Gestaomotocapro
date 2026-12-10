@@ -1,9 +1,12 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, Fuel, Instagram, Loader2, PiggyBank, Wallet, Wrench } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronsUpDown, Fuel, Instagram, Loader2, PiggyBank, Wallet, Wrench } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBrazilianMobile, normalizeBrazilianMobile } from "@/lib/phone";
 import { trackEvent } from "@/lib/tracking";
@@ -33,13 +36,60 @@ function chipClass(on: boolean) {
   );
 }
 
-function SingleChips<T extends string>({ options, value, onChange, label }: { options: readonly T[]; value: T | ""; onChange: (v: T) => void; label: string }) {
+const UFS = ["AC", "AL", "AP", "AM", "BA", "CE", "DF", "ES", "GO", "MA", "MT", "MS", "MG", "PA", "PB", "PR", "PE", "PI", "RJ", "RN", "RS", "RO", "RR", "SC", "SP", "SE", "TO"] as const;
+const cityCache = new Map<string, string[]>();
+
+function useCities(uf: string) {
+  const [cities, setCities] = useState<string[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+    if (!uf) return setCities(null);
+    const cached = cityCache.get(uf);
+    if (cached) return setCities(cached);
+    setCities(null);
+    let off = false;
+    fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("ibge"))))
+      .then((rows: { nome: string }[]) => {
+        const names = rows.map((x) => x.nome);
+        cityCache.set(uf, names);
+        if (!off) setCities(names);
+      })
+      .catch(() => { if (!off) setFailed(true); });
+    return () => { off = true; };
+  }, [uf]);
+  return { cities, failed };
+}
+
+function CityPicker({ uf, value, onChange }: { uf: string; value: string; onChange: (v: string) => void }) {
+  const { cities, failed } = useCities(uf);
+  const [open, setOpen] = useState(false);
+  if (failed) {
+    return <Input id="wl-city" value={value} onChange={(e) => onChange(e.target.value)} maxLength={80} className="h-12" placeholder="Digite sua cidade" />;
+  }
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
-      {options.map((o) => (
-        <button key={o} type="button" role="radio" aria-checked={value === o} onClick={() => onChange(o)} className={chipClass(value === o)}>{o}</button>
-      ))}
-    </div>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button id="wl-city" type="button" variant="outline" role="combobox" aria-expanded={open} disabled={!uf || !cities} className="h-12 w-full justify-between rounded-md px-3 font-normal">
+          <span className={cn("truncate", !value && "text-muted-foreground")}>{!uf ? "Escolha o estado primeiro" : !cities ? "Carregando cidades..." : value || "Selecione sua cidade"}</span>
+          <ChevronsUpDown className="size-4 shrink-0 opacity-50" aria-hidden="true" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="dark w-[var(--radix-popover-trigger-width)] p-0" align="start">
+        <Command>
+          <CommandInput placeholder="Buscar cidade..." />
+          <CommandList>
+            <CommandEmpty>Nenhuma cidade encontrada.</CommandEmpty>
+            {(cities ?? []).map((c) => (
+              <CommandItem key={c} value={c} onSelect={() => { onChange(c); setOpen(false); }}>
+                <Check className={cn("mr-2 size-4", value === c ? "opacity-100" : "opacity-0")} aria-hidden="true" />{c}
+              </CommandItem>
+            ))}
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -67,6 +117,7 @@ function sourceFromUrl(): string | null {
 export function WaitlistPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [uf, setUf] = useState("");
   const [city, setCity] = useState("");
   const [apps, setApps] = useState<(typeof APPS)[number][]>([]);
   const [pain, setPain] = useState<(typeof PAINS)[number] | "">("");
@@ -81,7 +132,8 @@ export function WaitlistPage() {
     const whatsapp = normalizeBrazilianMobile(phone);
     if (name.trim().length < 2) return setError("Digite seu nome.");
     if (!whatsapp) return setError("Digite um WhatsApp válido, com DDD. Ex.: (11) 91234-5678.");
-    if (city.trim().length < 2) return setError("Digite sua cidade.");
+    if (!uf) return setError("Selecione o seu estado.");
+    if (city.trim().length < 2) return setError("Selecione a sua cidade.");
     if (apps.length === 0) return setError("Marque pelo menos um app em que você roda.");
     if (!pain) return setError("Escolha qual é a sua maior dor hoje.");
     setBusy(true);
@@ -89,14 +141,14 @@ export function WaitlistPage() {
       const { error: err } = await (supabase.rpc as unknown as (fn: string, args: Record<string, unknown>) => Promise<{ error: unknown }>)("join_waitlist", {
         _name: name.trim(),
         _whatsapp: whatsapp,
-        _city: city.trim(),
+        _city: `${city.trim()} - ${uf}`,
         _apps: apps.join(", "),
         _pain: pain,
         _source: sourceFromUrl(),
       });
       if (err) throw err;
       trackEvent("Lead", { content_name: "Lista de espera" });
-      const url = waitlistWhatsAppUrl({ name, city, apps, pain });
+      const url = waitlistWhatsAppUrl({ name, city: `${city.trim()} - ${uf}`, apps, pain });
       setWhatsappUrl(url);
       setDone(true);
       window.setTimeout(() => window.location.assign(url), 1800);
@@ -171,18 +223,30 @@ export function WaitlistPage() {
                     <label htmlFor="wl-phone" className="text-sm font-semibold">WhatsApp</label>
                     <Input id="wl-phone" inputMode="tel" autoComplete="tel-national" value={phone} onChange={(e) => setPhone(formatBrazilianMobile(e.target.value))} className="h-12" placeholder="(11) 91234-5678" />
                   </div>
-                  <div className="space-y-2">
-                    <label htmlFor="wl-city" className="text-sm font-semibold">Sua cidade</label>
-                    <Input id="wl-city" autoComplete="address-level2" value={city} onChange={(e) => setCity(e.target.value)} maxLength={100} className="h-12" placeholder="Ex.: Fortaleza" />
+                  <div className="grid grid-cols-[110px_1fr] gap-3">
+                    <div className="space-y-2">
+                      <label htmlFor="wl-uf" className="text-sm font-semibold">Estado</label>
+                      <Select value={uf} onValueChange={(v) => { setUf(v); setCity(""); }}>
+                        <SelectTrigger id="wl-uf" className="h-12"><SelectValue placeholder="UF" /></SelectTrigger>
+                        <SelectContent className="dark">{UFS.map((u) => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <label htmlFor="wl-city" className="text-sm font-semibold">Sua cidade</label>
+                      <CityPicker uf={uf} value={city} onChange={setCity} />
+                    </div>
                   </div>
                   <fieldset className="space-y-2">
                     <legend className="text-sm font-semibold">Em qual app você roda? <span className="font-normal text-muted-foreground">(pode marcar mais de um)</span></legend>
                     <MultiChips options={APPS} value={apps} onChange={setApps} label="Apps em que você roda" />
                   </fieldset>
-                  <fieldset className="space-y-2">
-                    <legend className="text-sm font-semibold">Qual é a sua maior dor hoje?</legend>
-                    <SingleChips options={PAINS} value={pain} onChange={setPain} label="Maior dor hoje" />
-                  </fieldset>
+                  <div className="space-y-2">
+                    <label htmlFor="wl-pain" className="text-sm font-semibold">Qual é a sua maior dor hoje?</label>
+                    <Select value={pain} onValueChange={(v) => setPain(v as (typeof PAINS)[number])}>
+                      <SelectTrigger id="wl-pain" className="h-auto min-h-12 py-2 text-left whitespace-normal"><SelectValue placeholder="Selecione uma opção" /></SelectTrigger>
+                      <SelectContent className="dark">{PAINS.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}</SelectContent>
+                    </Select>
+                  </div>
                   {error ? <p role="alert" className="rounded-xl border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p> : null}
                   <Button type="submit" disabled={busy} className="h-14 w-full rounded-full text-base font-bold">
                     {busy ? <Loader2 className="animate-spin" /> : <>Entrar na lista de espera <ArrowRight /></>}
