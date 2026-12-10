@@ -1,17 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LandingPage } from "@/components/LandingPage";
+import { WaitlistPage } from "@/components/WaitlistPage";
+import { LAUNCH_OPEN } from "@/lib/launch";
+
+const TITLE = LAUNCH_OPEN ? "Gestão Motoca Pro | Controle seus ganhos, gastos e lucro" : "Gestão Motoca Pro | Em breve: entre na lista de espera";
+const DESC = LAUNCH_OPEN
+  ? "Controle seus ganhos, gastos, combustível, manutenção e metas em um só lugar."
+  : "O app para quem vive de moto saber quanto realmente sobra. Entre na lista de espera.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Gestão Motoca Pro | Controle seus ganhos, gastos e lucro" },
+      { title: TITLE },
       {
         name: "description",
-        content:
-          "Controle seus ganhos, gastos, combustível, manutenção e metas em um só lugar. O Gestão Motoca Pro ajuda motoboys e profissionais de moto a entender quanto realmente sobra.",
+        content: !LAUNCH_OPEN
+          ? "O app para quem vive de moto saber quanto realmente sobra. Entre na lista de espera e seja avisado primeiro no lançamento."
+          : "Controle seus ganhos, gastos, combustível, manutenção e metas em um só lugar. O Gestão Motoca Pro ajuda motoboys e profissionais de moto a entender quanto realmente sobra.",
       },
-      { property: "og:title", content: "Gestão Motoca Pro | Controle seus ganhos, gastos e lucro" },
+      { property: "og:title", content: TITLE },
       {
         property: "og:description",
         content: "Controle seus ganhos, gastos, combustível, manutenção e metas em um só lugar.",
@@ -19,8 +27,8 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://gestaomotocapro.com.br/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Gestão Motoca Pro | Controle seus ganhos, gastos e lucro" },
-      { name: "twitter:description", content: "Controle seus ganhos, gastos, combustível, manutenção e metas em um só lugar." },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
     ],
     links: [{ rel: "canonical", href: "https://gestaomotocapro.com.br/" }],
     scripts: [
@@ -34,12 +42,12 @@ export const Route = createFileRoute("/")({
           url: "https://gestaomotocapro.com.br/",
           applicationCategory: "FinanceApplication",
           operatingSystem: "Web",
-          offers: [
-            { "@type": "Offer", name: "Plano Único", price: "119.90", priceCurrency: "BRL", description: "12x de R$ 12,39 no cartão ou R$ 119,90 à vista, acesso por 12 meses" },
-          ],
+          ...(LAUNCH_OPEN
+            ? { offers: [{ "@type": "Offer", name: "Plano Único", price: "119.90", priceCurrency: "BRL", description: "12x de R$ 12,39 no cartão ou R$ 119,90 à vista, acesso por 12 meses" }] }
+            : {}),
         }),
       },
     ],
   }),
-  component: LandingPage,
+  component: LAUNCH_OPEN ? LandingPage : WaitlistPage,
 });

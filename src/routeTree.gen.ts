@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as EmbaixadorRouteImport } from './routes/embaixador'
+import { Route as LancamentoRouteImport } from './routes/lancamento'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -65,6 +66,11 @@ const AuthRouteRoute = AuthRouteRouteImport.update({
 const EmbaixadorRoute = EmbaixadorRouteImport.update({
   id: '/embaixador',
   path: '/embaixador',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LancamentoRoute = LancamentoRouteImport.update({
+  id: '/lancamento',
+  path: '/lancamento',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ObrigadoRoute = ObrigadoRouteImport.update({
@@ -256,6 +262,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteRouteWithChildren
   '/embaixador': typeof EmbaixadorRoute
+  '/lancamento': typeof LancamentoRoute
   '/obrigado': typeof ObrigadoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -294,6 +301,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/embaixador': typeof EmbaixadorRoute
+  '/lancamento': typeof LancamentoRoute
   '/obrigado': typeof ObrigadoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -332,6 +340,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRouteRouteWithChildren
   '/embaixador': typeof EmbaixadorRoute
+  '/lancamento': typeof LancamentoRoute
   '/obrigado': typeof ObrigadoRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -373,6 +382,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/embaixador'
+    | '/lancamento'
     | '/obrigado'
     | '/privacidade'
     | '/reset-password'
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/embaixador'
+    | '/lancamento'
     | '/obrigado'
     | '/privacidade'
     | '/reset-password'
@@ -448,6 +459,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/embaixador'
+    | '/lancamento'
     | '/obrigado'
     | '/privacidade'
     | '/reset-password'
@@ -489,6 +501,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRouteRoute: typeof AuthRouteRouteWithChildren
   EmbaixadorRoute: typeof EmbaixadorRoute
+  LancamentoRoute: typeof LancamentoRoute
   ObrigadoRoute: typeof ObrigadoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -524,6 +537,13 @@ declare module '@tanstack/react-router' {
       path: '/embaixador'
       fullPath: '/embaixador'
       preLoaderRoute: typeof EmbaixadorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lancamento': {
+      id: '/lancamento'
+      path: '/lancamento'
+      fullPath: '/lancamento'
+      preLoaderRoute: typeof LancamentoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/obrigado': {
@@ -877,6 +897,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRouteRoute: AuthRouteRouteWithChildren,
   EmbaixadorRoute: EmbaixadorRoute,
+  LancamentoRoute: LancamentoRoute,
   ObrigadoRoute: ObrigadoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
