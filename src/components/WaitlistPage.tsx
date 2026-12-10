@@ -22,6 +22,31 @@ const PAINS = [
   "Rodo em vários apps e me perco nas contas",
 ] as const;
 
+const TICKER = [
+  "O APP DOS MOTOBOYS",
+  "SAIBA QUANTO REALMENTE SOBRA",
+  "FATURAMENTO NÃO É LUCRO",
+  "CHEGA DE DINHEIRO QUE SOME",
+  "GANHOS · GASTOS · COMBUSTÍVEL · MANUTENÇÃO",
+  "FEITO PARA QUEM VIVE SOBRE DUAS RODAS",
+] as const;
+
+// Só mostra o contador quando já há gente suficiente (evita "0 pessoas na lista").
+const MIN_COUNT_TO_SHOW = 10;
+
+function Ticker() {
+  const row = TICKER.map((t) => (
+    <span key={t} className="flex items-center gap-6 px-6 text-sm font-extrabold tracking-wider whitespace-nowrap">
+      {t}<span aria-hidden="true">◆</span>
+    </span>
+  ));
+  return (
+    <div className="overflow-hidden border-b border-black/20 bg-accent py-2.5 text-accent-foreground" role="marquee" aria-label={TICKER.join(". ")}>
+      <div className="wl-marquee-track" aria-hidden="true">{row}{row}</div>
+    </div>
+  );
+}
+
 const BENEFITS = [
   { icon: Wallet, title: "Ganhos e gastos", text: "Registre o que entrou e o que saiu em poucos toques, no meio do corre." },
   { icon: Fuel, title: "Combustível", text: "Saiba quanto o abastecimento come do seu dia." },
@@ -125,6 +150,20 @@ export function WaitlistPage() {
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [count, setCount] = useState<number | null>(null);
+  const [formVisible, setFormVisible] = useState(true);
+
+  useEffect(() => {
+    let off = false;
+    (supabase.rpc as unknown as (fn: string) => Promise<{ data: number | null }>)("waitlist_count")
+      .then(({ data }) => { if (!off && typeof data === "number") setCount(data); })
+      .catch(() => undefined);
+    const el = document.getElementById("entrar-na-lista");
+    if (!el) return () => { off = true; };
+    const io = new IntersectionObserver(([e]) => setFormVisible(!!e?.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+    return () => { off = true; io.disconnect(); };
+  }, []);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -169,6 +208,7 @@ export function WaitlistPage() {
           </Button>
         </div>
       </header>
+      <Ticker />
 
       <main>
         <section className="relative overflow-hidden">
@@ -176,7 +216,9 @@ export function WaitlistPage() {
           <div className="lp-glow pointer-events-none absolute top-1/3 left-1/2 size-[520px] -translate-x-1/2 lg:left-[75%]" aria-hidden="true" />
           <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-20">
             <div>
-              <p className="inline-flex items-center rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-bold tracking-wide text-accent uppercase">Em breve · Lista de espera</p>
+              <p className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-bold tracking-wide text-accent uppercase">
+                <span className="wl-pulse size-2 rounded-full bg-accent" aria-hidden="true" />Lançamento em breve · quem entra na lista é avisado primeiro
+              </p>
               <h1 className="font-display mt-5 text-4xl leading-[1.05] font-extrabold text-balance sm:text-5xl lg:text-6xl">
                 Você trabalha o dia inteiro. <span className="text-accent">Mas sabe quanto realmente sobra?</span>
               </h1>
@@ -214,6 +256,11 @@ export function WaitlistPage() {
                   <div>
                     <h2 className="font-display text-2xl font-bold">Quero ser avisado do lançamento</h2>
                     <p className="mt-1 text-sm text-muted-foreground">Leva menos de 1 minuto. Sem compromisso e sem cobrança.</p>
+                    {count !== null && count >= MIN_COUNT_TO_SHOW ? (
+                      <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1.5 text-sm font-semibold text-accent">
+                        <span className="wl-pulse size-2 rounded-full bg-accent" aria-hidden="true" />{count} motoboys já estão na lista
+                      </p>
+                    ) : null}
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="wl-name" className="text-sm font-semibold">Seu nome</label>
@@ -261,7 +308,15 @@ export function WaitlistPage() {
         </section>
       </main>
 
-      <footer className="border-t border-border">
+      {!done && !formVisible ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur lg:hidden">
+          <Button asChild className="h-12 w-full rounded-full text-base font-bold">
+            <a href="#entrar-na-lista">Quero ser avisado do lançamento <ArrowRight /></a>
+          </Button>
+        </div>
+      ) : null}
+
+      <footer className="border-t border-border pb-16 lg:pb-0">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:px-6">
           <p>© Gestão Motoca Pro · Juntos, fortalecendo quem vive sobre duas rodas.</p>
           <div className="flex items-center gap-4">

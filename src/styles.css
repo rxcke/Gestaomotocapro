@@ -282,3 +282,25 @@
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
 }
+
+/* Letreiro da página de captura */
+@keyframes wl-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.wl-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: wl-marquee 32s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-marquee-track { animation: none; }
+}
+@keyframes wl-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.6); }
+}
+.wl-pulse { animation: wl-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .wl-pulse { animation: none; }
+}
