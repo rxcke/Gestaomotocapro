@@ -16,7 +16,7 @@ const NAV_ITEMS = [
 ] as const;
 
 const PLANS = [
-  { name: "Plano Único", price: "12x de R$ 9,92", period: "", plan: "anual", charge: "Acesso por 12 meses · cartão em até 12x", cash: "ou R$ 119,90 à vista", badge: "Plano completo" },
+  { name: "Plano Único", price: "12x de R$ 12,39", period: "", plan: "anual", charge: "Acesso por 12 meses · 12x no cartão", cash: "ou R$ 119,90 à vista", badge: "Plano completo" },
 ] as const;
 
 const PLAN_FEATURES = ["Ganhos e gastos", "Jornada com pausas", "Combustível", "Manutenção", "Metas", "Relatórios"];
@@ -27,7 +27,7 @@ const FAQS = [
   { q: "Preciso instalar algum aplicativo?", a: "Não. Ele funciona direto no navegador do celular ou do computador. Se quiser, dá para adicionar à tela inicial do celular." },
   { q: "Posso testar antes de assinar?", a: "Sim. Toda conta nova ganha uma demonstração gratuita, sem cartão de crédito." },
   { q: "Como funciona a demonstração?", a: "Você tem 24 horas corridas, a partir do cadastro, para usar o app completo. Depois disso, seus dados ficam guardados e você só volta a registrar e editar ao assinar um plano." },
-  { q: "Qual é o plano?", a: "Um plano único, com o app completo: 12x de R$ 9,92 no cartão ou R$ 119,90 à vista, com acesso por 12 meses." },
+  { q: "Qual é o plano?", a: "Um plano único, com o app completo: 12x de R$ 12,39 no cartão ou R$ 119,90 à vista, com acesso por 12 meses." },
   { q: "Posso cancelar?", a: "Sim. Fale com a gente pelo e-mail contato@gestaomotocapro.com.br ou pela plataforma de pagamento usada na compra." },
   { q: "Como funciona o acesso após a assinatura?", a: "Depois que o pagamento é confirmado, o acesso é liberado na mesma conta usada na compra, com todos os seus registros." },
 ] as const;

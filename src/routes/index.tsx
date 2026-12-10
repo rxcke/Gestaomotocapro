@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
           applicationCategory: "FinanceApplication",
           operatingSystem: "Web",
           offers: [
-            { "@type": "Offer", name: "Plano Único", price: "119.90", priceCurrency: "BRL", description: "12x de R$ 9,92 no cartão ou R$ 119,90 à vista, acesso por 12 meses" },
+            { "@type": "Offer", name: "Plano Único", price: "119.90", priceCurrency: "BRL", description: "12x de R$ 12,39 no cartão ou R$ 119,90 à vista, acesso por 12 meses" },
           ],
         }),
       },

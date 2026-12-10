@@ -71,7 +71,7 @@ function PlansPage() {
           <p className="mt-4 text-muted-foreground">{access.data?.demoExpired ? "Seus dados continuam aqui. Assine para continuar." : "Comece simples. Evolua quando quiser. Tudo que você já registrou continua na sua conta."}</p>
         </section>
         <div className="mx-auto mt-12 max-w-md">
-          <PlanCard name="Plano Único" price="12x de R$ 9,92" period="" cash="ou R$ 119,90 à vista" charge="Acesso por 12 meses · cartão em até 12x" badge="🏆 Plano completo" plan="annual" featured loading={opening === "annual"} onSubscribe={subscribe} delay={0} />
+          <PlanCard name="Plano Único" price="12x de R$ 12,39" period="" cash="ou R$ 119,90 à vista" charge="Acesso por 12 meses · 12x no cartão" badge="🏆 Plano completo" plan="annual" featured loading={opening === "annual"} onSubscribe={subscribe} delay={0} />
         </div>
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-6 text-muted-foreground">Um único plano com o app completo. Pagamento seguro pela Cakto.</p>
       </>}
