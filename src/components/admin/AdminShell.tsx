@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowLeft, CreditCard, Gift, LayoutDashboard, Megaphone, ShieldCheck, Users, Wallet, type LucideIcon } from "lucide-react";
+import { ArrowLeft, CreditCard, ClipboardList, Gift, LayoutDashboard, Megaphone, ShieldCheck, Users, Wallet, type LucideIcon } from "lucide-react";
 import { AmbientBackground } from "@/components/glass";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +25,7 @@ function NavItems({ orientation }: { orientation: "side" | "top" }) {
     item("/admin/financeiro", "Financeiro", Wallet),
     item("/admin/recompensas", "Clube de Recompensas", Gift),
     item("/admin/embaixadores", "Embaixadores", Megaphone),
+    item("/admin/lista-de-espera", "Lista de espera", ClipboardList),
     item("/admin/webhooks", "Webhooks", ShieldCheck),
   ];
   return (

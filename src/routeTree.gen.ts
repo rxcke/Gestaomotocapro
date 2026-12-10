@@ -29,6 +29,7 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminAssinaturasRouteImport } from './routes/_authenticated/admin.assinaturas'
 import { Route as AuthenticatedAdminEmbaixadoresRouteImport } from './routes/_authenticated/admin.embaixadores'
 import { Route as AuthenticatedAdminFinanceiroRouteImport } from './routes/_authenticated/admin.financeiro'
+import { Route as AuthenticatedAdminListaDeEsperaRouteImport } from './routes/_authenticated/admin.lista-de-espera'
 import { Route as AuthenticatedAdminRecompensasRouteImport } from './routes/_authenticated/admin.recompensas'
 import { Route as AuthenticatedAdminUsuariosRouteImport } from './routes/_authenticated/admin.usuarios'
 import { Route as AuthenticatedAdminWebhooksRouteImport } from './routes/_authenticated/admin.webhooks'
@@ -149,6 +150,12 @@ const AuthenticatedAdminFinanceiroRoute =
   AuthenticatedAdminFinanceiroRouteImport.update({
     id: '/financeiro',
     path: '/financeiro',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminListaDeEsperaRoute =
+  AuthenticatedAdminListaDeEsperaRouteImport.update({
+    id: '/lista-de-espera',
+    path: '/lista-de-espera',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminRecompensasRoute =
@@ -277,6 +284,7 @@ export interface FileRoutesByFullPath {
   '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
   '/admin/embaixadores': typeof AuthenticatedAdminEmbaixadoresRoute
   '/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
+  '/admin/lista-de-espera': typeof AuthenticatedAdminListaDeEsperaRoute
   '/admin/recompensas': typeof AuthenticatedAdminRecompensasRoute
   '/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/admin/webhooks': typeof AuthenticatedAdminWebhooksRoute
@@ -314,6 +322,7 @@ export interface FileRoutesByTo {
   '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
   '/admin/embaixadores': typeof AuthenticatedAdminEmbaixadoresRoute
   '/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
+  '/admin/lista-de-espera': typeof AuthenticatedAdminListaDeEsperaRoute
   '/admin/recompensas': typeof AuthenticatedAdminRecompensasRoute
   '/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/admin/webhooks': typeof AuthenticatedAdminWebhooksRoute
@@ -355,6 +364,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
   '/_authenticated/admin/embaixadores': typeof AuthenticatedAdminEmbaixadoresRoute
   '/_authenticated/admin/financeiro': typeof AuthenticatedAdminFinanceiroRoute
+  '/_authenticated/admin/lista-de-espera': typeof AuthenticatedAdminListaDeEsperaRoute
   '/_authenticated/admin/recompensas': typeof AuthenticatedAdminRecompensasRoute
   '/_authenticated/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/_authenticated/admin/webhooks': typeof AuthenticatedAdminWebhooksRoute
@@ -397,6 +407,7 @@ export interface FileRouteTypes {
     | '/admin/assinaturas'
     | '/admin/embaixadores'
     | '/admin/financeiro'
+    | '/admin/lista-de-espera'
     | '/admin/recompensas'
     | '/admin/usuarios'
     | '/admin/webhooks'
@@ -434,6 +445,7 @@ export interface FileRouteTypes {
     | '/admin/assinaturas'
     | '/admin/embaixadores'
     | '/admin/financeiro'
+    | '/admin/lista-de-espera'
     | '/admin/recompensas'
     | '/admin/usuarios'
     | '/admin/webhooks'
@@ -474,6 +486,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/assinaturas'
     | '/_authenticated/admin/embaixadores'
     | '/_authenticated/admin/financeiro'
+    | '/_authenticated/admin/lista-de-espera'
     | '/_authenticated/admin/recompensas'
     | '/_authenticated/admin/usuarios'
     | '/_authenticated/admin/webhooks'
@@ -651,6 +664,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminFinanceiroRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/lista-de-espera': {
+      id: '/_authenticated/admin/lista-de-espera'
+      path: '/lista-de-espera'
+      fullPath: '/admin/lista-de-espera'
+      preLoaderRoute: typeof AuthenticatedAdminListaDeEsperaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/recompensas': {
       id: '/_authenticated/admin/recompensas'
       path: '/recompensas'
@@ -791,6 +811,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAssinaturasRoute: typeof AuthenticatedAdminAssinaturasRoute
   AuthenticatedAdminEmbaixadoresRoute: typeof AuthenticatedAdminEmbaixadoresRoute
   AuthenticatedAdminFinanceiroRoute: typeof AuthenticatedAdminFinanceiroRoute
+  AuthenticatedAdminListaDeEsperaRoute: typeof AuthenticatedAdminListaDeEsperaRoute
   AuthenticatedAdminRecompensasRoute: typeof AuthenticatedAdminRecompensasRoute
   AuthenticatedAdminUsuariosRoute: typeof AuthenticatedAdminUsuariosRoute
   AuthenticatedAdminWebhooksRoute: typeof AuthenticatedAdminWebhooksRoute
@@ -801,6 +822,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAssinaturasRoute: AuthenticatedAdminAssinaturasRoute,
   AuthenticatedAdminEmbaixadoresRoute: AuthenticatedAdminEmbaixadoresRoute,
   AuthenticatedAdminFinanceiroRoute: AuthenticatedAdminFinanceiroRoute,
+  AuthenticatedAdminListaDeEsperaRoute: AuthenticatedAdminListaDeEsperaRoute,
   AuthenticatedAdminRecompensasRoute: AuthenticatedAdminRecompensasRoute,
   AuthenticatedAdminUsuariosRoute: AuthenticatedAdminUsuariosRoute,
   AuthenticatedAdminWebhooksRoute: AuthenticatedAdminWebhooksRoute,

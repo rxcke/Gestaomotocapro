@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBrazilianMobile, normalizeBrazilianMobile } from "@/lib/phone";
 import { trackEvent } from "@/lib/tracking";
+import { waitlistWhatsAppUrl } from "@/lib/waitlist-whatsapp";
 import { cn } from "@/lib/utils";
 
 const APPS = ["iFood", "Rappi", "99", "Loggi", "Uber Moto", "Particular", "Teleentrega", "Outro"] as const;
@@ -72,6 +73,7 @@ export function WaitlistPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -94,7 +96,10 @@ export function WaitlistPage() {
       });
       if (err) throw err;
       trackEvent("Lead", { content_name: "Lista de espera" });
+      const url = waitlistWhatsAppUrl({ name, city, apps, pain });
+      setWhatsappUrl(url);
       setDone(true);
+      window.setTimeout(() => window.location.assign(url), 1800);
     } catch {
       setError("Não deu para enviar agora. Tente de novo em instantes.");
     } finally {
@@ -144,8 +149,11 @@ export function WaitlistPage() {
                 <div className="py-6 text-center" role="status">
                   <CheckCircle2 className="mx-auto size-14 text-accent" aria-hidden="true" />
                   <h2 className="font-display mt-4 text-2xl font-bold">Você está na lista!</h2>
-                  <p className="mt-2 text-muted-foreground">Quando abrirmos, você é avisado primeiro, pelo WhatsApp. Obrigado por ajudar a construir o app.</p>
-                  <Button asChild variant="outline" className="mt-6 h-12 rounded-full">
+                  <p className="mt-2 text-muted-foreground">Abrindo o nosso WhatsApp para você falar com a gente. Se não abrir sozinho, toque no botão abaixo.</p>
+                  <Button asChild className="mt-6 h-14 w-full rounded-full text-base font-bold">
+                    <a href={whatsappUrl}>Abrir o WhatsApp <ArrowRight /></a>
+                  </Button>
+                  <Button asChild variant="ghost" className="mt-2 h-12 rounded-full">
                     <a href="https://www.instagram.com/gestaomotocapro/" target="_blank" rel="noreferrer"><Instagram /> Siga no Instagram</a>
                   </Button>
                 </div>
